@@ -68,6 +68,7 @@ Seluruh endpoint sudah diuji terhadap **collection Postman resmi OpenJob V1**:
 ├── .env
 ├── .env.example
 ├── .gitignore
+├── ERD-OpenJob-versi-1.md        # Diagram relasi (Mermaid) untuk file PNG
 ├── package.json
 └── README.md
 ```
@@ -153,6 +154,11 @@ Tabel yang dibuat:
 | `applications` | Lamaran kerja (FK ke `users`, `jobs`, UNIQUE `user_id + job_id`) |
 | `bookmarks` | Bookmark lowongan (FK ke `users`, `jobs`, UNIQUE `user_id + job_id`) |
 | `authentications` | Refresh token yang aktif |
+
+Diagram relasi lengkap (Mermaid + deskripsi teks) tersedia di
+[`ERD-OpenJob-versi-1.md`](ERD-OpenJob-versi-1.md). Kode Mermaid di file tersebut
+dapat dirender di <https://mermaid.live> lalu diekspor menjadi
+`ERD-OpenJob-versi-1.png`.
 
 ---
 
