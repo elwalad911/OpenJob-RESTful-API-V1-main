@@ -28,10 +28,6 @@ const verifyRefreshOrThrow = (refreshToken) => {
   }
 };
 
-/**
- * POST /authentications
- * Login dan menghasilkan accessToken (3 jam) + refreshToken.
- */
 router.post(
   '/',
   validate(loginSchema),
@@ -76,10 +72,6 @@ router.post(
   })
 );
 
-/**
- * PUT /authentications
- * Memperbarui accessToken menggunakan refreshToken.
- */
 router.put(
   '/',
   validate(refreshTokenSchema),
@@ -113,10 +105,6 @@ router.put(
   })
 );
 
-/**
- * DELETE /authentications
- * Logout: menghapus refreshToken dari database.
- */
 router.delete(
   '/',
   auth,

@@ -7,10 +7,6 @@ const { success } = require('../utils/response');
 
 const router = express.Router();
 
-/**
- * GET /bookmarks
- * Protected. Menampilkan seluruh bookmark milik user yang login.
- */
 router.get(
   '/',
   auth,

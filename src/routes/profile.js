@@ -8,13 +8,8 @@ const HttpError = require('../utils/http-error');
 
 const router = express.Router();
 
-// Semua endpoint profile wajib Bearer Token.
 router.use(auth);
 
-/**
- * GET /profile
- * Profil user yang sedang login.
- */
 router.get(
   '/',
   asyncHandler(async (req, res) => {
@@ -33,10 +28,6 @@ router.get(
   })
 );
 
-/**
- * GET /profile/applications
- * Lamaran milik user yang sedang login.
- */
 router.get(
   '/applications',
   asyncHandler(async (req, res) => {
@@ -61,10 +52,6 @@ router.get(
   })
 );
 
-/**
- * GET /profile/bookmarks
- * Bookmark milik user yang sedang login.
- */
 router.get(
   '/bookmarks',
   asyncHandler(async (req, res) => {

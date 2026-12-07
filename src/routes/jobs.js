@@ -42,12 +42,6 @@ const jobSelect = `
   JOIN categories cat ON cat.id = j.category_id
 `;
 
-/**
- * GET /jobs
- * Public. Mendukung query:
- *   ?title=...          -> ILIKE pada jobs.title
- *   ?company-name=...   -> ILIKE pada companies.name
- */
 router.get(
   '/',
   asyncHandler(async (req, res) => {
@@ -83,11 +77,8 @@ router.get(
   })
 );
 
-/**
- * GET /jobs/company/:companyId
- * Public. Harus didaftarkan SEBELUM /jobs/:id.
- * ID tidak valid menghasilkan 200 dengan array kosong.
- */
+// Route statis wajib didaftarkan sebelum '/:id'. Cast ::text membuat ID
+// tidak valid menghasilkan array kosong, bukan error 500.
 router.get(
   '/company/:companyId',
   asyncHandler(async (req, res) => {
@@ -102,11 +93,6 @@ router.get(
   })
 );
 
-/**
- * GET /jobs/category/:categoryId
- * Public. Harus didaftarkan SEBELUM /jobs/:id.
- * ID tidak valid menghasilkan 200 dengan array kosong.
- */
 router.get(
   '/category/:categoryId',
   asyncHandler(async (req, res) => {
@@ -121,10 +107,6 @@ router.get(
   })
 );
 
-/**
- * POST /jobs/:jobId/bookmark
- * Protected.
- */
 router.post(
   '/:jobId/bookmark',
   auth,
@@ -150,10 +132,6 @@ router.post(
   })
 );
 
-/**
- * GET /jobs/:jobId/bookmark/:id
- * Protected. Bookmark harus milik user yang sedang login.
- */
 router.get(
   '/:jobId/bookmark/:id',
   auth,
@@ -181,10 +159,6 @@ router.get(
   })
 );
 
-/**
- * DELETE /jobs/:jobId/bookmark
- * Protected.
- */
 router.delete(
   '/:jobId/bookmark',
   auth,
@@ -203,10 +177,6 @@ router.delete(
   })
 );
 
-/**
- * GET /jobs/:id
- * Public. Didaftarkan setelah route company/category.
- */
 router.get(
   '/:id',
   asyncHandler(async (req, res) => {
@@ -224,10 +194,6 @@ router.get(
   })
 );
 
-/**
- * POST /jobs
- * Protected.
- */
 router.post(
   '/',
   auth,
@@ -285,10 +251,6 @@ router.post(
   })
 );
 
-/**
- * PUT /jobs/:id
- * Protected.
- */
 router.put(
   '/:id',
   auth,
@@ -354,10 +316,6 @@ router.put(
   })
 );
 
-/**
- * DELETE /jobs/:id
- * Protected.
- */
 router.delete(
   '/:id',
   auth,

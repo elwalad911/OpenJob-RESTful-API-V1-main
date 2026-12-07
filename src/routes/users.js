@@ -11,10 +11,6 @@ const newId = require('../utils/id');
 
 const router = express.Router();
 
-/**
- * POST /users
- * Registrasi user baru.
- */
 router.post(
   '/',
   validate(userSchema),
@@ -45,10 +41,6 @@ router.post(
   })
 );
 
-/**
- * GET /users/:id
- * Mengambil detail user tanpa password.
- */
 router.get(
   '/:id',
   asyncHandler(async (req, res) => {

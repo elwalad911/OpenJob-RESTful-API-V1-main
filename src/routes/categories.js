@@ -11,10 +11,6 @@ const newId = require('../utils/id');
 
 const router = express.Router();
 
-/**
- * GET /categories
- * Public: daftar semua category.
- */
 router.get(
   '/',
   asyncHandler(async (req, res) => {
@@ -26,10 +22,6 @@ router.get(
   })
 );
 
-/**
- * GET /categories/:id
- * Public: detail category.
- */
 router.get(
   '/:id',
   asyncHandler(async (req, res) => {
@@ -46,10 +38,6 @@ router.get(
   })
 );
 
-/**
- * POST /categories
- * Protected: menambahkan category.
- */
 router.post(
   '/',
   auth,
@@ -67,10 +55,6 @@ router.post(
   })
 );
 
-/**
- * PUT /categories/:id
- * Protected: memperbarui category.
- */
 router.put(
   '/:id',
   auth,
@@ -99,10 +83,6 @@ router.put(
   })
 );
 
-/**
- * DELETE /categories/:id
- * Protected: menghapus category.
- */
 router.delete(
   '/:id',
   auth,

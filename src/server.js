@@ -12,7 +12,6 @@ app.disable('x-powered-by');
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Health check sederhana.
 app.get('/', (req, res) =>
   success(
     res,
@@ -24,7 +23,6 @@ app.get('/', (req, res) =>
 
 app.use(routes);
 
-// 404 untuk endpoint yang tidak terdaftar.
 app.use((req, res) =>
   res.status(404).json({
     status: 'failed',
@@ -35,8 +33,7 @@ app.use((req, res) =>
 // Global error handler harus berada paling akhir.
 app.use(errorHandler);
 
-// Seluruh konfigurasi server diambil dari environment variable (.env).
-// Tidak ada host/port yang di-hardcode di kode.
+// Konfigurasi server diambil dari .env (tanpa nilai hardcoded).
 const PORT = Number(process.env.PORT);
 const HOST = process.env.HOST;
 

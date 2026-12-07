@@ -14,7 +14,6 @@ const newId = require('../utils/id');
 
 const router = express.Router();
 
-// Semua endpoint applications wajib Bearer Token.
 router.use(auth);
 
 const firstValue = (value) => (Array.isArray(value) ? value[0] : value);
@@ -33,10 +32,6 @@ const applicationSelect = `
   LEFT JOIN companies c ON c.id = j.company_id
 `;
 
-/**
- * POST /applications
- * Protected. User hanya boleh melamar atas namanya sendiri.
- */
 router.post(
   '/',
   validate(applicationSchema),
@@ -69,14 +64,10 @@ router.post(
   })
 );
 
-/**
- * GET /applications
- * Protected. Bisa difilter ?userId=... atau ?jobId=....
- * Cast ::text membuat ID tidak valid menghasilkan array kosong, bukan 500.
- */
 router.get(
   '/',
   asyncHandler(async (req, res) => {
+    // Cast ::text agar ID tidak valid menghasilkan array kosong, bukan error 500.
     const userId = firstValue(req.query.userId ?? req.query.user_id);
     const jobId = firstValue(req.query.jobId ?? req.query.job_id);
 
@@ -107,10 +98,6 @@ router.get(
   })
 );
 
-/**
- * GET /applications/user/:userId
- * Protected.
- */
 router.get(
   '/user/:userId',
   asyncHandler(async (req, res) => {
@@ -125,10 +112,6 @@ router.get(
   })
 );
 
-/**
- * GET /applications/job/:jobId
- * Protected.
- */
 router.get(
   '/job/:jobId',
   asyncHandler(async (req, res) => {
@@ -143,10 +126,6 @@ router.get(
   })
 );
 
-/**
- * GET /applications/:id
- * Protected.
- */
 router.get(
   '/:id',
   asyncHandler(async (req, res) => {
@@ -164,10 +143,6 @@ router.get(
   })
 );
 
-/**
- * PUT /applications/:id
- * Protected. Hanya pemilik lamaran yang boleh mengubah status.
- */
 router.put(
   '/:id',
   validate(applicationUpdateSchema),
@@ -196,10 +171,6 @@ router.put(
   })
 );
 
-/**
- * DELETE /applications/:id
- * Protected. Hanya pemilik lamaran yang boleh menghapus.
- */
 router.delete(
   '/:id',
   asyncHandler(async (req, res) => {

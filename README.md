@@ -53,7 +53,6 @@ Seluruh endpoint sudah diuji terhadap **collection Postman resmi OpenJob V1**:
 │   │   ├── bookmarks.js
 │   │   └── profile.js
 │   ├── schemas/
-│   │   ├── index.js
 │   │   ├── user-schema.js
 │   │   ├── authentication-schema.js
 │   │   ├── company-schema.js

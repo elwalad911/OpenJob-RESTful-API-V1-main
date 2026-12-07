@@ -11,10 +11,6 @@ const newId = require('../utils/id');
 
 const router = express.Router();
 
-/**
- * GET /companies
- * Public: daftar semua company.
- */
 router.get(
   '/',
   asyncHandler(async (req, res) => {
@@ -26,10 +22,6 @@ router.get(
   })
 );
 
-/**
- * GET /companies/:id
- * Public: detail company.
- */
 router.get(
   '/:id',
   asyncHandler(async (req, res) => {
@@ -46,10 +38,6 @@ router.get(
   })
 );
 
-/**
- * POST /companies
- * Protected: menambahkan company.
- */
 router.post(
   '/',
   auth,
@@ -69,10 +57,6 @@ router.post(
   })
 );
 
-/**
- * PUT /companies/:id
- * Protected: memperbarui company.
- */
 router.put(
   '/:id',
   auth,
@@ -105,10 +89,6 @@ router.put(
   })
 );
 
-/**
- * DELETE /companies/:id
- * Protected: menghapus company.
- */
 router.delete(
   '/:id',
   auth,
